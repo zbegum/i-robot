@@ -5,7 +5,7 @@ const INTRO = {
   clear: [1.7, 2.8],          // letters outside the title vanish
   solid: [2.9, 4.0],          // title letters fill in, one by one
   change: 0.13,               // seconds before a random letter becomes another one
-  length: 4.6,
+  length: 4.0,                // eyes start following as soon as the title is solid
 };
 // Then this repeats: one calm blink, later a double blink. Only the eye named here blinks (O1 or O2).
 const BLINKING_EYE = 'O2';
@@ -152,10 +152,9 @@ if (params.has('export')) {
   addEventListener('resize', resize); resize();
   let last = now();
   const loop = () => { const t = now(); if (t > INTRO.length) follow(clamp(t - last, 0, .1)); last = t; draw(t); requestAnimationFrame(loop); };
-  addEventListener('pointermove', e => { cursor = { x: e.clientX, y: e.clientY }; });
+  for (const type of ['pointermove', 'pointerover']) addEventListener(type, e => { cursor = { x: e.clientX, y: e.clientY }; });
   document.documentElement.addEventListener('pointerleave', () => { cursor = null; });
   addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') cursor = null; });
-  addEventListener('blur', () => { cursor = null; });
   if (!still) loop();
   const blink = () => { if (!still && now() > INTRO.length) extra.push(now()); };
   canvas.onclick = blink;
