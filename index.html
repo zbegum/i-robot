@@ -7,19 +7,25 @@
 <style>
   html,body{margin:0;height:100%;background:#232624;overflow:hidden}
   canvas{display:block;width:100vw;height:100vh;cursor:pointer}
-  nav{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:4px;opacity:0;transition:opacity .2s}
-  body:hover nav,nav:focus-within{opacity:1}
-  @media(hover:none){nav{opacity:1}}
-  button{font:14px/1 ui-monospace,Menlo,monospace;color:#fff;background:#232624;border:1px solid #559157;padding:12px 14px;cursor:pointer;white-space:nowrap}
-  button:hover{background:#559157}
-  button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  nav{position:fixed;top:16px;right:16px;display:flex;gap:4px}
+  button{width:44px;height:44px;padding:0;display:grid;place-items:center;color:#fff;background:none;border:0;opacity:.6;cursor:pointer;transition:opacity .2s}
+  button:hover{opacity:1}
+  button:focus-visible{opacity:1;outline:2px solid #fff;outline-offset:-2px}
+  svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+  .off{display:none}
+  [aria-pressed=false] .off{display:inline}
+  @media(prefers-reduced-motion:reduce){nav{display:none}}
 </style>
 </head>
 <body>
 <canvas id="c" role="img" aria-label="I, ROBOT. The title appears out of small random letters, then its slashed O blinks like an eye."></canvas>
 <nav>
-  <button id="blink">Blink</button>
-  <button id="replay">Replay</button>
+  <button id="follow" aria-pressed="true" aria-label="Eyes follow the cursor" title="Stop following the cursor">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 7.5-5.8 1.6L10 19z"/><path class="off" d="M4 21L20 3"/></svg>
+  </button>
+  <button id="replay" aria-label="Replay" title="Replay">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4.5 8.8"/><path d="M4.5 4.3v4.5H9"/></svg>
+  </button>
 </nav>
 <script src="data.js"></script>
 <script src="animate.js"></script>

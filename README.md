@@ -2,7 +2,7 @@
 
 Live: https://zbegum.github.io/i-robot/
 
-Or open `index.html` in a browser. The title appears out of small random letters, then its slashed O blinks (`BLINKING_EYE` picks which one). The eyes follow the cursor. Click or press space to blink; buttons appear on hover.
+Or open `index.html` in a browser. The title appears out of small random letters, then its slashed O blinks (`BLINKING_EYE` picks which one). The eyes follow the cursor. Click or press space to blink. Icons at the top right: follow the cursor on/off, and replay.
 
 - `svg/` the title as clean vectors, one named shape per letter
 - `data.js` outlines used by the animation

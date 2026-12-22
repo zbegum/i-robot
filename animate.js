@@ -69,19 +69,20 @@ function shutter(d) {
 }
 
 const look = { O1: { x: 0, y: 0 }, O2: { x: 0, y: 0 } };   // where each opening is now
+let following = true;                                       // the cursor icon switches this
 let cursor = null;                                          // in page pixels, null = away
 function follow(dt) {
   const k = scale(canvas.width, canvas.height), r = canvas.width / innerWidth;
   for (const name of ['O1', 'O2']) {
     const o = G[name], at = look[name]; let x = 0, y = 0;
-    if (cursor) {
+    if (cursor && following) {
       const dx = (cursor.x * r - canvas.width / 2) / k + TITLE.cx - o.cx, dy = (cursor.y * r - canvas.height / 2) / k + TITLE.cy - o.cy;
       const far = Math.hypot(dx, dy) + 45;      // close to the eye = small shift, far away = full shift
       x = FOLLOW.x * dx / far; y = FOLLOW.y * dy / far;
     }
     const step = 1 - Math.exp(-dt / FOLLOW.lag);
     at.x += (x - at.x) * step; at.y += (y - at.y) * step;
-    if (!cursor && Math.hypot(at.x, at.y) < .01) at.x = at.y = 0;
+    if (!(cursor && following) && Math.hypot(at.x, at.y) < .01) at.x = at.y = 0;
   }
 }
 
@@ -158,7 +159,12 @@ if (params.has('export')) {
   if (!still) loop();
   const blink = () => { if (!still && now() > INTRO.length) extra.push(now()); };
   canvas.onclick = blink;
-  document.getElementById('blink').onclick = blink;
+  const toggle = document.getElementById('follow');
+  toggle.onclick = () => {
+    following = !following;
+    toggle.setAttribute('aria-pressed', following);
+    toggle.title = following ? 'Stop following the cursor' : 'Follow the cursor again';
+  };
   document.getElementById('replay').onclick = () => { start = performance.now(); extra = []; for (const e of Object.values(look)) e.x = e.y = 0; };
   addEventListener('keydown', e => { if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); blink(); } });
 }
