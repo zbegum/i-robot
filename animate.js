@@ -150,8 +150,10 @@ if (params.has('export')) {
 } else {
   const resize = () => { const d = devicePixelRatio || 1; canvas.width = innerWidth * d; canvas.height = innerHeight * d; if (still) draw(INTRO.length); };
   addEventListener('resize', resize); resize();
+  const caption = document.getElementById('caption');    // fades in once the title is there
+  if (still) caption.className = 'on';
   let last = now();
-  const loop = () => { const t = now(); if (t > INTRO.length) follow(clamp(t - last, 0, .1)); last = t; draw(t); requestAnimationFrame(loop); };
+  const loop = () => { const t = now(); if (t > INTRO.length) follow(clamp(t - last, 0, .1)); last = t; draw(t); caption.classList.toggle('on', t > INTRO.length + .4); requestAnimationFrame(loop); };
   for (const type of ['pointermove', 'pointerover']) addEventListener(type, e => { cursor = { x: e.clientX, y: e.clientY }; });
   document.documentElement.addEventListener('pointerleave', () => { cursor = null; });
   addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') cursor = null; });

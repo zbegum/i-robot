@@ -16,6 +16,7 @@
 <meta property="og:image:alt" content="I, ROBOT in bold white letters on near-black, the second O slashed like a zero">
 <meta name="twitter:card" content="summary_large_image">
 <style>
+  @font-face{font-family:'Bai Jamjuree';src:url(fonts/bai-jamjuree.woff2) format('woff2');font-display:swap}
   html,body{margin:0;height:100%;background:#232624;overflow:hidden}
   canvas{display:block;width:100vw;height:100vh;cursor:pointer}
   nav{position:fixed;top:16px;right:16px;display:flex;gap:4px}
@@ -27,6 +28,8 @@
   .off{display:none}
   [aria-pressed=false] .off{display:inline}
   @media(prefers-reduced-motion:reduce){nav{display:none}}
+  #caption{position:fixed;left:24px;bottom:22px;margin:0;font:13px/1.5 'Bai Jamjuree',sans-serif;color:#a3a5a3;opacity:0;pointer-events:none}
+  #caption.on{opacity:1;transition:opacity 1.2s}
 </style>
 </head>
 <body>
@@ -39,6 +42,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4.5 8.8"/><path d="M4.5 4.3v4.5H9"/></svg>
   </button>
 </nav>
+<p id="caption">I, ROBOT<br>Zeynep Begüm Kara<br>Designed 2025, animated 2026</p>
 <script src="data.js"></script>
 <script src="animate.js"></script>
 </body>
