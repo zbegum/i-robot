@@ -1,6 +1,6 @@
 # I, ROBOT
 
-Typographic artwork by Zeynep Begüm Kara
+Typographic artwork by Zeynep Begüm Kara. Designed 2025, animated 2026.
 
 Live: https://zbegum.github.io/i-robot/
 
