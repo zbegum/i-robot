@@ -27,7 +27,8 @@
   [aria-pressed=true]{opacity:1}
   .off{display:none}
   [aria-pressed=false] .off{display:inline}
-  @media(prefers-reduced-motion:reduce){nav{display:none}}
+  @media(prefers-reduced-motion:reduce){#follow,#replay{display:none}}
+  #shared{position:fixed;top:62px;right:28px;margin:0;font:13px/1.5 'Bai Jamjuree',sans-serif;color:#fff;pointer-events:none}
   #caption{position:fixed;left:24px;bottom:22px;margin:0;font:13px/1.5 'Bai Jamjuree',sans-serif;color:#a3a5a3;pointer-events:none}
 </style>
 </head>
@@ -40,7 +41,11 @@
   <button id="replay" aria-label="Replay" title="Replay">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4.5 8.8"/><path d="M4.5 4.3v4.5H9"/></svg>
   </button>
+  <button id="share" aria-label="Share" title="Share">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 7.5L12 3.5l4.5 4M7 11H5v9.5h14V11h-2"/></svg>
+  </button>
 </nav>
+<p id="shared" role="status"></p>
 <p id="caption">I, ROBOT<br>Zeynep Begüm Kara<br>Designed 2025, animated 2026</p>
 <script src="data.js"></script>
 <script src="animate.js"></script>

@@ -172,6 +172,16 @@ if (params.has('export')) {
     toggle.setAttribute('aria-pressed', following);
     toggle.title = following ? 'Stop following the cursor' : 'Follow the cursor again';
   };
+  const status = document.getElementById('shared'); let clear;
+  const say = text => { status.textContent = text; clearTimeout(clear); clear = setTimeout(() => { status.textContent = ''; }, 2500); };
+  document.getElementById('share').onclick = async () => {
+    const url = document.querySelector('meta[property="og:url"]').content;
+    if (navigator.share) {
+      try { return await navigator.share({ title: 'I, ROBOT', text: 'I, ROBOT by Zeynep Begüm Kara', url }); }
+      catch (e) { if (e.name === 'AbortError') return; }      // closed the menu: nothing to do
+    }
+    try { await navigator.clipboard.writeText(url); say('Link copied'); } catch { say(url); }
+  };
   document.getElementById('replay').onclick = () => { start = performance.now(); extra = []; for (const e of Object.values(look)) e.x = e.y = 0; };
   addEventListener('keydown', e => { if (e.code === 'Space' && e.target.tagName !== 'BUTTON') { e.preventDefault(); blink(); } });
 }
