@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I, ROBOT – animated title</title>
+<style>
+  html,body{margin:0;height:100%;background:#232624;overflow:hidden}
+  canvas{display:block;width:100vw;height:100vh;cursor:pointer}
+  nav{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:4px;opacity:0;transition:opacity .2s}
+  body:hover nav,nav:focus-within{opacity:1}
+  @media(hover:none){nav{opacity:1}}
+  button{font:14px/1 ui-monospace,Menlo,monospace;color:#fff;background:#232624;border:1px solid #559157;padding:12px 14px;cursor:pointer;white-space:nowrap}
+  button:hover{background:#559157}
+  button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="I, ROBOT. The title appears out of small random letters, then its slashed O blinks like an eye."></canvas>
+<nav>
+  <button id="blink">Blink</button>
+  <button id="replay">Replay</button>
+</nav>
+<script src="data.js"></script>
+<script src="animate.js"></script>
+</body>
+</html>

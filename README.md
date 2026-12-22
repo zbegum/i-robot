@@ -1,0 +1,10 @@
+# I, ROBOT – animated title
+
+Live: https://zbegum.github.io/i-robot/
+
+Or open `index.html` in a browser. The title appears out of small random letters, then its slashed O blinks (`BLINKING_EYE` picks which one). The eyes follow the cursor. Click or press space to blink; buttons appear on hover.
+
+- `svg/` the title as clean vectors, one named shape per letter
+- `data.js` outlines used by the animation
+- `animate.js` the animation; timings are in `INTRO`, `ACT`, `BLINK` and `FOLLOW`, title size in `SIZE`, at the top
+- `export/` videos. Re-export: `node tools/export.mjs 60` (needs Chrome and ffmpeg)
