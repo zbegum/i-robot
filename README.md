@@ -1,4 +1,6 @@
-# I, ROBOT – animated title
+# I, ROBOT
+
+Typographic artwork by Zeynep Begüm Kara
 
 Live: https://zbegum.github.io/i-robot/
 
