@@ -1,4 +1,5 @@
 // node tools/export.mjs 60              -> export/i-robot.mp4 (loading + act) and export/i-robot-loop.mp4 (act only)
+// node tools/export.mjs preview         -> preview.png for shared links
 // node tools/export.mjs stills 0,1.4 <dir>   -> PNG frames for checking
 import { spawn } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
@@ -17,8 +18,8 @@ async function page() {
   const { result: { targetId } } = await send('Target.createTarget', { url: `file://${root}/index.html?export` });
   const { result: { sessionId } } = await send('Target.attachToTarget', { targetId, flatten: true });
   const ev = async x => { const m = await send('Runtime.evaluate', { expression: x }, sessionId); if (m.result.exceptionDetails) throw new Error(JSON.stringify(m.result.exceptionDetails)); return m.result.result.value; };
-  for (let i = 0; i < 50 && await ev('typeof window.frame') !== 'function'; i++) await new Promise(r => setTimeout(r, 100));
-  return { ev, png: async t => Buffer.from((await ev(`frame(${t},1920,1080)`)).split(',')[1], 'base64') };
+  for (let i = 0; i < 50 && !await ev("typeof window.frame === 'function' && document.fonts.size > 0 && [...document.fonts].every(f => f.status === 'loaded')"); i++) await new Promise(r => setTimeout(r, 100));
+  return { ev, png: async (t, size = '1920,1080') => Buffer.from((await ev(`frame(${t},${size})`)).split(',')[1], 'base64') };
 }
 const run = async (args, feed) => {
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', ...args], { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -28,6 +29,7 @@ const run = async (args, feed) => {
 };
 try {
   if (mode === 'stills') { const p = await page(); for (const t of times.split(',')) writeFileSync(path.join(dir, `${t}.png`), await p.png(+t)); }
+  else if (mode === 'preview') writeFileSync(path.join(root, 'preview.png'), await (await page()).png(4.5, '1200,630,1.6'));
   else {
     // four pieces rendered side by side, then joined without re-encoding
     const fps = +mode, first = await page(), a = Math.round(await first.ev('INTRO.length') * fps), n = Math.round(await first.ev('ACT.length') * fps);

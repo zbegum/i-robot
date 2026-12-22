@@ -129,7 +129,8 @@ function intro(t) {
   });
 }
 
-const scale = (w, h) => Math.min(w / Math.min(SIZE, Math.max(330, SIZE * w / h / 1.7)), h / 200);
+let zoom = 1;
+const scale = (w, h) => zoom * Math.min(w / Math.min(SIZE, Math.max(330, SIZE * w / h / 1.7)), h / 200);
 
 function draw(t) {
   const w = canvas.width, h = canvas.height, k = scale(w, h);
@@ -146,14 +147,19 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let start = performance.now();
 const now = () => (performance.now() - start) / 1000;
 if (params.has('export')) {
-  window.frame = (t, w, h) => { if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } draw(t); return canvas.toDataURL('image/png'); };
+  // Videos and the preview image get the page's caption drawn in, at the same relative size.
+  const lines = document.getElementById('caption').innerHTML.split('<br>');
+  const label = (w, h) => {
+    const u = h / 720; ctx.setTransform(u, 0, 0, u, 0, 0);
+    ctx.font = "13px 'Bai Jamjuree', sans-serif"; ctx.fillStyle = '#a3a5a3'; ctx.textBaseline = 'alphabetic';
+    lines.forEach((s, i) => ctx.fillText(s, 24, 720 - 27 - (lines.length - 1 - i) * 19.5));
+  };
+  window.frame = (t, w, h, z = 1) => { zoom = z; if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } draw(t); label(w, h); return canvas.toDataURL('image/png'); };
 } else {
   const resize = () => { const d = devicePixelRatio || 1; canvas.width = innerWidth * d; canvas.height = innerHeight * d; if (still) draw(INTRO.length); };
   addEventListener('resize', resize); resize();
-  const caption = document.getElementById('caption');    // fades in once the title is there
-  if (still) caption.className = 'on';
   let last = now();
-  const loop = () => { const t = now(); if (t > INTRO.length) follow(clamp(t - last, 0, .1)); last = t; draw(t); caption.classList.toggle('on', t > INTRO.length + .4); requestAnimationFrame(loop); };
+  const loop = () => { const t = now(); if (t > INTRO.length) follow(clamp(t - last, 0, .1)); last = t; draw(t); requestAnimationFrame(loop); };
   for (const type of ['pointermove', 'pointerover']) addEventListener(type, e => { cursor = { x: e.clientX, y: e.clientY }; });
   document.documentElement.addEventListener('pointerleave', () => { cursor = null; });
   addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') cursor = null; });
